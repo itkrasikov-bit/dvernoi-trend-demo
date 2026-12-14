@@ -1,0 +1,82 @@
+/* Демо-режим: поясняющая плашка и отключение служебных разделов */
+
+.demo-ribbon {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: calc(100vw - 24px);
+    padding: 10px 12px 10px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(34, 45, 26, 0.96);
+    color: #fff;
+    box-shadow: 0 14px 38px rgba(17, 24, 12, 0.3);
+    font-size: 12px;
+    line-height: 1.35;
+    transform: translateX(-50%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+}
+
+.demo-ribbon-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #e1b37e;
+    box-shadow: 0 0 0 4px rgba(225, 179, 126, 0.15);
+    flex: 0 0 auto;
+}
+
+.demo-ribbon strong { color: #f4dfc4; }
+
+.demo-reset {
+    pointer-events: auto;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.demo-reset:hover { background: rgba(255, 255, 255, 0.18); }
+
+body.modal-open .demo-ribbon { display: none; }
+
+/* В демо не показываем выход и техническую настройку публикации */
+.demo-mode .topbar-logout,
+.demo-mode .sidebar-foot [data-action="logout"] { display: none !important; }
+
+.demo-mode [data-view="publish"] > .card:not(.demo-publish-note),
+.demo-mode [data-view="publish"] > .two-col { display: none !important; }
+
+.demo-publish-note { margin-bottom: 18px; }
+
+@media (max-width: 700px) {
+    .demo-ribbon {
+        flex-wrap: wrap;
+        justify-content: center;
+        bottom: 12px;
+        padding: 9px 12px;
+        border-radius: 16px;
+        font-size: 11px;
+    }
+    .demo-ribbon-dot { display: none; }
+}
+
+@media (max-width: 480px) {
+    .demo-ribbon {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        transform: none;
+    }
+}

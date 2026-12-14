@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Панель управления — Дверной тренд (демо)</title>
+    <link rel="icon" type="image/png" href="../images/logo-mark.png">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-mode">
+
+<div class="demo-ribbon" role="note">
+    <span class="demo-ribbon-dot"></span>
+    <span><strong>Демо-режим</strong> · правки в браузере</span>
+    <button type="button" class="demo-reset" id="demoResetBtn">Сбросить</button>
+</div>
+
+<svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4h14v17"/><path d="M9 21V6h9v15"/><circle cx="15" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H7l-4 2 1.4-4.2A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M4 17l5-5 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 5h16l2 9v5H2v-5z"/><path d="M2 14h6l2 3h4l2-3h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.7a14 14 0 0 0 5.8 5.8L16 13l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1 .8-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9H7z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z"/></symbol>
+</svg>
+
+<!-- ===================== ВХОД ===================== -->
+<div class="auth-view" id="authView">
+    <section class="auth-brand">
+        <a class="brand brand-on-dark" href="../">
+            <span class="brand-logo"><img src="../images/logo-mark.png" alt=""></span>
+            <span class="brand-text"><strong>Дверной тренд</strong><small>dvernoi_trend</small></span>
+        </a>
+
+        <div class="auth-brand-copy">
+            <span class="eyebrow eyebrow-light">Панель управления сайтом</span>
+            <h1>Двери, статьи<br>и заявки —<br>в одном месте</h1>
+            <p>Наполняйте сайт сами: без программиста, GitHub и сложных настроек.</p>
+            <ul class="auth-features">
+                <li><span class="feature-mark"><svg class="icon"><use href="#i-check"/></svg></span> Товары, цены и фотографии</li>
+                <li><span class="feature-mark"><svg class="icon"><use href="#i-check"/></svg></span> Статьи, отзывы и баннеры</li>
+                <li><span class="feature-mark"><svg class="icon"><use href="#i-check"/></svg></span> Контакты и публикация в один клик</li>
+            </ul>
+        </div>
+
+        <p class="auth-brand-foot">Локальная версия · данные остаются на этом компьютере</p>
+    </section>
+
+    <section class="auth-panel">
+        <div class="auth-card">
+            <a class="auth-mobile-brand" href="../">
+                <img src="../images/logo-mark.png" alt="">
+                <span>Дверной тренд</span>
+            </a>
+            <span class="eyebrow" id="authEyebrow">Панель управления</span>
+            <h2 id="authTitle">Вход в панель</h2>
+            <p class="auth-subtitle" id="authSubtitle">Введите логин и пароль менеджера.</p>
+
+            <div class="alert alert-error" id="authError" role="alert" hidden></div>
+
+            <form id="loginForm" class="form-stack" novalidate>
+                <label class="field">
+                    <span>Логин</span>
+                    <input type="text" id="loginUsername" name="username" autocomplete="username" required>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" id="loginPassword" name="password" autocomplete="current-password" required>
+                </label>
+                <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Войти</button>
+            </form>
+
+            <form id="setupForm" class="form-stack" hidden novalidate>
+                <div class="setup-intro">
+                    <p>Пароль можно изменить позже в разделе «Публикация».</p>
+                </div>
+                <label class="field">
+                    <span>Логин</span>
+                    <input type="text" id="setupUsername" name="username" value="manager" autocomplete="username" required>
+                </label>
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" id="setupPassword" name="password" autocomplete="new-password" minlength="8" required>
+                    <small>Не короче 8 символов</small>
+                </label>
+                <label class="field">
+                    <span>Повторите пароль</span>
+                    <input type="password" id="setupPassword2" name="password2" autocomplete="new-password" minlength="8" required>
+                </label>
+                <button type="submit" class="btn btn-primary btn-block" id="setupSubmit">Создать доступ</button>
+            </form>
+
+            <p class="auth-note" id="authNote" hidden>Если вы забыли пароль, закройте админку и попросите администратора удалить файл <code>.cms/auth.json</code> — после этого можно будет создать новый доступ.</p>
+
+            <a class="auth-back" href="../">← Вернуться на сайт</a>
+        </div>
+    </section>
+</div>
+
+<!-- ===================== ПАНЕЛЬ ===================== -->
+<div class="app-view" id="appView" hidden>
+    <aside class="sidebar">
+        <a class="brand brand-on-dark sidebar-brand" href="../">
+            <span class="brand-logo"><img src="../images/logo-mark.png" alt=""></span>
+            <span class="brand-text"><strong>Дверной тренд</strong><small>dvernoi_trend</small></span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы админки">
+            <button type="button" class="nav-item" data-view="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Обзор</span></button>
+            <button type="button" class="nav-item" data-view="products"><svg class="icon"><use href="#i-door"/></svg><span>Каталог</span></button>
+            <button type="button" class="nav-item" data-view="blog"><svg class="icon"><use href="#i-doc"/></svg><span>Статьи</span></button>
+            <button type="button" class="nav-item" data-view="reviews"><svg class="icon"><use href="#i-chat"/></svg><span>Отзывы</span></button>
+            <button type="button" class="nav-item" data-view="slides"><svg class="icon"><use href="#i-image"/></svg><span>Баннеры</span></button>
+            <button type="button" class="nav-item" data-view="leads"><svg class="icon"><use href="#i-inbox"/></svg><span>Заявки</span><span class="nav-badge" data-count="leadsNew" hidden></span></button>
+            <button type="button" class="nav-item" data-view="contacts"><svg class="icon"><use href="#i-phone"/></svg><span>Контакты</span></button>
+            <button type="button" class="nav-item" data-view="publish"><svg class="icon"><use href="#i-cloud"/></svg><span>Публикация</span></button>
+        </nav>
+
+        <div class="sidebar-foot">
+            <a class="sidebar-link" href="../" target="_blank" rel="noopener"><svg class="icon"><use href="#i-external"/></svg> Открыть сайт</a>
+            <button type="button" class="sidebar-link" data-action="logout"><svg class="icon"><use href="#i-logout"/></svg> Выйти</button>
+        </div>
+    </aside>
+
+    <div class="workspace">
+        <header class="topbar">
+            <div class="topbar-title">
+                <span class="eyebrow" id="topKicker">Панель управления</span>
+                <h1 id="topTitle">Обзор</h1>
+            </div>
+            <div class="topbar-actions">
+                <select class="mobile-nav" id="mobileNav" aria-label="Раздел админки">
+                    <option value="dashboard">Обзор</option>
+                    <option value="products">Каталог</option>
+                    <option value="blog">Статьи</option>
+                    <option value="reviews">Отзывы</option>
+                    <option value="slides">Баннеры</option>
+                    <option value="leads">Заявки</option>
+                    <option value="contacts">Контакты</option>
+                    <option value="publish">Публикация</option>
+                </select>
+                <a class="btn btn-ghost topbar-site-link" href="../" target="_blank" rel="noopener">Открыть сайт <svg class="icon"><use href="#i-external"/></svg></a>
+                <button type="button" class="btn btn-ghost topbar-logout" data-action="logout">Выйти</button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- ОБЗОР -->
+            <section class="view" data-view="dashboard">
+                <div class="hero-card">
+                    <div>
+                        <span class="eyebrow eyebrow-light">Рабочий стол</span>
+                        <h2 id="dashGreeting">Здравствуйте!</h2>
+                        <p>Здесь всё для наполнения сайта: каталог, статьи, отзывы, баннеры и контакты.</p>
+                    </div>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-light" data-action="add-product"><svg class="icon"><use href="#i-plus"/></svg> Добавить товар</button>
+                        <button type="button" class="btn btn-light-ghost" data-action="add-blog">Статья</button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <button type="button" class="stat-card" data-view="products">
+                        <span class="stat-icon"><svg class="icon"><use href="#i-door"/></svg></span>
+                        <span><strong id="statProducts">0</strong><small>товаров в каталоге</small></span>
+                    </button>
+                    <button type="button" class="stat-card" data-view="blog">
+                        <span class="stat-icon"><svg class="icon"><use href="#i-doc"/></svg></span>
+                        <span><strong id="statBlog">0</strong><small>статей в блоге</small></span>
+                    </button>
+                    <button type="button" class="stat-card" data-view="reviews">
+                        <span class="stat-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+                        <span><strong id="statReviews">0</strong><small>отзывов</small></span>
+                    </button>
+                    <button type="button" class="stat-card" data-view="leads">
+                        <span class="stat-icon"><svg class="icon"><use href="#i-inbox"/></svg></span>
+                        <span><strong id="statLeads">0</strong><small>новых заявок</small></span>
+                    </button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-head">
+                            <div><span class="eyebrow">Клиенты</span><h2>Последние заявки</h2></div>
+                            <button type="button" class="link-btn" data-view="leads">Все заявки →</button>
+                        </div>
+                        <div id="dashboardLeads"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div><span class="eyebrow">Демо-режим</span><h2>Как тестировать</h2></div>
+                        </div>
+                        <div class="publish-box off">
+                            <svg class="icon"><use href="#i-check"/></svg>
+                            <div>
+                                <strong>Меняйте контент как в рабочей админке</strong>
+                                <span>Товары, статьи, отзывы, баннеры и контакты сохраняются только в вашем браузере. Публикация на реальный сайт отключена.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card quick-card">
+                    <div class="card-head">
+                        <div><span class="eyebrow">Подсказка</span><h2>Что можно наполнить</h2></div>
+                    </div>
+                    <div class="quick-grid">
+                        <div class="quick-item"><strong>Каталог</strong><span>Добавляйте двери, цены, характеристики и фото.</span></div>
+                        <div class="quick-item"><strong>Статьи</strong><span>Пишите полные тексты — они появятся в блоге.</span></div>
+                        <div class="quick-item"><strong>Отзывы</strong><span>Публикуйте реальные отзывы клиентов.</span></div>
+                        <div class="quick-item"><strong>Баннеры</strong><span>Меняйте картинки на главном слайдере.</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- КАТАЛОГ -->
+            <section class="view" data-view="products" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Наполнение</span>
+                        <h2>Каталог</h2>
+                        <p>Двери, цены, характеристики и фотографии. Новый товар сразу появится на сайте.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-action="add-product"><svg class="icon"><use href="#i-plus"/></svg> Добавить товар</button>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="chips" id="productFilters"></div>
+                        <div class="search-wrap">
+                            <input type="search" id="productSearch" placeholder="Найти по названию или производителю" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="result-line"><span id="productCount">0 товаров</span></div>
+                    <div id="productList" class="product-list"></div>
+                </div>
+            </section>
+
+            <!-- СТАТЬИ -->
+            <section class="view" data-view="blog" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Блог</span>
+                        <h2>Статьи</h2>
+                        <p>Полные тексты статей открываются на сайте по кнопке «Читать далее».</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-action="add-blog"><svg class="icon"><use href="#i-plus"/></svg> Добавить статью</button>
+                </div>
+                <div id="blogList" class="stack"></div>
+            </section>
+
+            <!-- ОТЗЫВЫ -->
+            <section class="view" data-view="reviews" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Доверие</span>
+                        <h2>Отзывы</h2>
+                        <p>Здесь можно публиковать, скрывать и редактировать отзывы клиентов.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-action="add-review"><svg class="icon"><use href="#i-plus"/></svg> Добавить отзыв</button>
+                </div>
+                <div id="reviewList" class="stack"></div>
+            </section>
+
+            <!-- БАННЕРЫ -->
+            <section class="view" data-view="slides" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Главная страница</span>
+                        <h2>Баннеры слайдера</h2>
+                        <p>Порядок карточек меняется стрелками. Рекомендуемый размер — 1800 × 960 px.</p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-action="add-slide"><svg class="icon"><use href="#i-plus"/></svg> Добавить баннер</button>
+                </div>
+                <div id="slideList" class="slide-grid"></div>
+            </section>
+
+            <!-- ЗАЯВКИ -->
+            <section class="view" data-view="leads" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Клиенты</span>
+                        <h2>Заявки</h2>
+                        <p>Заявки с форм сайта сохраняются здесь, пока сайт открыт через эту админку.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="toolbar toolbar-simple">
+                        <div class="chips" id="leadFilters"></div>
+                    </div>
+                    <div id="leadList" class="stack"></div>
+                </div>
+            </section>
+
+            <!-- КОНТАКТЫ -->
+            <section class="view" data-view="contacts" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Связь с клиентами</span>
+                        <h2>Контакты и реквизиты</h2>
+                        <p>Эти данные подставляются в шапку, контакты, подвал и кнопки мессенджеров.</p>
+                    </div>
+                </div>
+                <form id="contactsForm" class="card form-card">
+                    <div class="form-section-title"><span>Телефон и менеджер</span></div>
+                    <div class="form-grid form-grid-2">
+                        <label class="field">
+                            <span>Телефон для звонка</span>
+                            <input type="text" name="phone" inputmode="tel" placeholder="89183576660" required>
+                            <small>Только цифры, 10–11 знаков</small>
+                        </label>
+                        <label class="field">
+                            <span>Как показывать телефон</span>
+                            <input type="text" name="phoneNice" placeholder="8 (918) 357-66-60" required>
+                        </label>
+                        <label class="field">
+                            <span>Имя менеджера</span>
+                            <input type="text" name="manager" placeholder="Олеся" required>
+                        </label>
+                        <label class="field">
+                            <span>Имя в дательном падеже</span>
+                            <input type="text" name="managerDative" placeholder="Олесе" required>
+                            <small>Для текста «Напишите менеджеру …»</small>
+                        </label>
+                        <label class="field">
+                            <span>Режим работы</span>
+                            <input type="text" name="hours" placeholder="Пн-Вс: 9:00 - 20:00" required>
+                        </label>
+                        <label class="field">
+                            <span>Уточнение к графику</span>
+                            <input type="text" name="hoursNote" placeholder="Без выходных">
+                        </label>
+                        <label class="field">
+                            <span>Город</span>
+                            <input type="text" name="city" placeholder="г. Краснодар" required>
+                        </label>
+                        <label class="field">
+                            <span>География работы</span>
+                            <input type="text" name="regionNote" placeholder="Работаем по всему Краснодарскому краю и Ростовской области" required>
+                        </label>
+                    </div>
+
+                    <div class="form-section-title"><span>Мессенджеры и соцсети</span></div>
+                    <div class="form-grid form-grid-2">
+                        <label class="field">
+                            <span>Telegram менеджера</span>
+                            <input type="url" name="tgDirect" placeholder="https://t.me/79183576660" required>
+                        </label>
+                        <label class="field">
+                            <span>MAX менеджера</span>
+                            <input type="url" name="maxDirect" placeholder="https://max.ru/79183576660" required>
+                        </label>
+                        <label class="field">
+                            <span>Telegram-канал</span>
+                            <input type="url" name="tgChannel" placeholder="https://t.me/dvernoitrend" required>
+                        </label>
+                        <label class="field">
+                            <span>Группа MAX</span>
+                            <input type="url" name="maxGroup" placeholder="https://max.ru/join/..." required>
+                        </label>
+                        <label class="field field-wide">
+                            <span>ВКонтакте</span>
+                            <input type="url" name="vkGroup" placeholder="https://vk.com/krasnodardveri93" required>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="contactsSubmit">Сохранить контакты</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ПУБЛИКАЦИЯ -->
+            <section class="view" data-view="publish" hidden>
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Выпуск на сайт</span>
+                        <h2>Публикация</h2>
+                        <p>В демо-версии изменения хранятся только в вашем браузере.</p>
+                    </div>
+                </div>
+
+                <div class="card demo-publish-note">
+                    <div class="card-head">
+                        <div><span class="eyebrow">Демо-режим</span><h2>Публикация отключена</h2></div>
+                    </div>
+                    <div class="publish-box off">
+                        <svg class="icon"><use href="#i-cloud"/></svg>
+                        <div>
+                            <strong>Это тестовая версия админки</strong>
+                            <span>Правки сохраняются в вашем браузере и сразу видны на демо-сайте. На реальный сайт они не отправляются.</span>
+                            <span>В рабочей версии здесь настраивается доступ к GitHub и публикация в один клик.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div><span class="eyebrow">Статус</span><h2>Что на сайте сейчас</h2></div>
+                    </div>
+                    <div id="publishStatus"></div>
+                    <div class="button-row">
+                        <button type="button" class="btn btn-primary" data-action="publish">Опубликовать на сайт</button>
+                    </div>
+                    <p class="hint">После публикации GitHub Pages обновляется обычно за 1–2 минуты. Кнопка «Скачать сайт архивом» собирает публичную часть сайта без админки.</p>
+                </div>
+
+                <div class="two-col">
+                    <form id="githubForm" class="card form-card">
+                        <div class="form-section-title"><span>Доступ к GitHub</span></div>
+                        <p class="hint">Токен нужен один раз. Создайте fine-grained token с правом <strong>Contents: Read and write</strong> только для репозитория сайта.</p>
+                        <div class="form-grid form-grid-2">
+                            <label class="field">
+                                <span>Владелец</span>
+                                <input type="text" id="ghOwner" name="owner" placeholder="itkrasikov-bit" required>
+                            </label>
+                            <label class="field">
+                                <span>Репозиторий</span>
+                                <input type="text" id="ghRepo" name="repo" placeholder="dvernoi-trend" required>
+                            </label>
+                            <label class="field">
+                                <span>Ветка</span>
+                                <input type="text" id="ghBranch" name="branch" placeholder="main" required>
+                            </label>
+                            <label class="field field-wide">
+                                <span>Токен GitHub</span>
+                                <input type="password" id="ghToken" name="token" placeholder="github_pat_..." autocomplete="off">
+                                <small id="ghTokenHint">Токен ещё не сохранён</small>
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="ghSave">Сохранить доступ</button>
+                            <button type="button" class="btn btn-ghost" id="ghTest">Проверить доступ</button>
+                        </div>
+                    </form>
+
+                    <form id="telegramForm" class="card form-card">
+                        <div class="form-section-title"><span>Уведомления в Telegram</span></div>
+                        <p class="hint">Если указать бота, новые локальные заявки будут приходить в Telegram. Для этого нужен токен бота и chat_id.</p>
+                        <div class="form-grid">
+                            <label class="field">
+                                <span>Токен бота</span>
+                                <input type="password" id="tgToken" name="botToken" placeholder="123456:AA..." autocomplete="off">
+                                <small id="tgTokenHint">Токен ещё не сохранён</small>
+                            </label>
+                            <label class="field">
+                                <span>chat_id</span>
+                                <input type="text" id="tgChatId" name="chatId" placeholder="123456789" autocomplete="off">
+                            </label>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="tgSave">Сохранить уведомления</button>
+                        </div>
+                    </form>
+                </div>
+
+                <form id="passwordForm" class="card form-card">
+                    <div class="form-section-title"><span>Пароль от админки</span></div>
+                    <div class="form-grid form-grid-3">
+                        <label class="field">
+                            <span>Текущий пароль</span>
+                            <input type="password" name="currentPassword" autocomplete="current-password" required>
+                        </label>
+                        <label class="field">
+                            <span>Новый пароль</span>
+                            <input type="password" name="newPassword" autocomplete="new-password" minlength="8" required>
+                        </label>
+                        <label class="field">
+                            <span>Повторите новый пароль</span>
+                            <input type="password" name="newPassword2" autocomplete="new-password" minlength="8" required>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="passwordSave">Сменить пароль</button>
+                    </div>
+                </form>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- ===================== МОДАЛЬНОЕ ОКНО ===================== -->
+<div class="modal-root" id="modalRoot" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="demo-api.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
